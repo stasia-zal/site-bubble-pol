@@ -8,21 +8,20 @@
 #app{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,22%,340px);height:100vh}
 main{display:flex;flex-direction:column;min-width:0;min-height:0}
 #stage{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff}
-#kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .k{padding:8px 11px;border-right:1px solid #d9dee5;border-bottom:1px solid #d9dee5;min-width:0}.k span{display:block;color:#5b6776;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.k b{display:block;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.k i{display:block;font-style:normal;color:#5b6776;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mapwrap{flex:1;position:relative;min-height:260px}#map{position:absolute;inset:0;background:#e9edf1}
 #ov{position:absolute;inset:0;width:100%;height:100%;z-index:500;pointer-events:none;transition:opacity .25s}
 #ov circle.lr,#ov circle.d,#ov path{pointer-events:auto;cursor:pointer}#ov line{stroke:#5b6776;stroke-width:1}#ov .d{fill:#1b2430}
 #legend{position:absolute;left:10px;bottom:22px;z-index:600;background:rgba(255,255,255,.94);border:1px solid #d9dee5;padding:7px 9px;font-size:11px;line-height:1.55}
-#legend .lg{display:grid;grid-template-columns:auto auto;gap:2px 12px;margin-bottom:3px}
+#legend .lg{display:flex;gap:12px;margin-bottom:3px}
 #legend s{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;text-decoration:none;border:1.5px solid}
 #tip{position:absolute;z-index:700;display:none;pointer-events:none;background:#1b2430;color:#fff;padding:8px 10px;max-width:260px;font-size:12px}#tip hr{border:0;border-top:1px solid #4a5666;margin:5px 0}
 #drawer{background:#fff;border-top:1px solid #d9dee5;height:36px;overflow:hidden;transition:height .2s}#drawer.open{height:300px}#drawer.full{position:fixed;inset:0;height:auto;z-index:1500}
 #th{display:flex;gap:10px;align-items:center;height:36px;padding:0 14px;background:#f6f8fa}#th b{flex:1}
 #tw{height:calc(100% - 36px);overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:3px 6px;border-bottom:1px solid #e6e9ee;text-align:left;white-space:nowrap}
 th{position:sticky;top:0;background:#f6f8fa;cursor:pointer;z-index:1}tbody tr{cursor:pointer}tbody tr:hover{background:#f3f7fb}tr.bad td{background:#fdf1f0}
-td input{border:1px solid transparent;background:transparent;padding:2px 4px;font:inherit;width:100%}td input:focus{border-color:#0072B2;background:#fff}td input[type=number]{width:82px}
-td.neg{color:#b3261e;font-weight:600}
+td input{border:1px solid transparent;background:transparent;padding:2px 4px;font:inherit;width:100%}td input:focus{border-color:#0072B2;background:#fff}td input[type=number]{width:88px}
 aside{background:#fff;border-left:1px solid #d9dee5;padding:14px;overflow:auto}aside h1{font-size:16px;margin:0 0 12px}aside h1 small{display:block;color:#5b6776;font-weight:400;font-size:12px}
 aside label{display:block;margin:8px 0 3px;color:#5b6776}aside label.c{display:flex;gap:6px;align-items:center;color:#1b2430;margin:6px 0}
 input,textarea,select{font:inherit;border:1px solid #c5ccd5;padding:5px 7px;width:100%;background:#fff;color:inherit}input[type=checkbox],input[type=range]{width:auto;padding:0}input[type=range]{width:100%}
@@ -36,7 +35,6 @@ dialog{border:1px solid #c5ccd5;padding:18px;width:380px;max-width:94vw}dialog::
 #fs{display:none!important;border-bottom:1px solid #d9dee5;overflow-x:auto;font-size:12px}.fc{padding:6px 14px;border-right:1px solid #d9dee5;white-space:nowrap;line-height:1.5}
 #vs{display:flex}#vs button{border:1px solid #c5ccd5;margin-left:-1px;background:#fff;padding:4px 10px;cursor:pointer;font:inherit}#vs button:first-child{margin-left:0}#vs button.on{background:#1b2430;color:#fff;border-color:#1b2430}
 #ov g.pin{pointer-events:auto;cursor:pointer}
-@media(max-width:1100px){#kpi{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){#app{display:block;height:auto}#mapwrap{height:60vh}#kpi{grid-template-columns:repeat(2,minmax(0,1fr))}aside{border-left:0}}
 </style></head><body>
 <div id="app">
@@ -46,11 +44,8 @@ dialog{border:1px solid #c5ccd5;padding:18px;width:380px;max-width:94vw}dialog::
    <div id="legend">
     <div class="lg">
      <div><s style="background:rgba(0,114,178,.85);border-color:#0072B2"></s>Value X</div>
-     <div><s style="background:rgba(0,158,115,.40);border-color:#009E73"></s>Gap (Y − X)</div>
      <div><s style="background:rgba(230,159,0,.32);border-color:#E69F00"></s>Value Y</div>
-     <div><s style="background:rgba(86,180,233,.36);border-color:#56B4E9"></s>Gap (Z − Y)</div>
      <div><s style="background:rgba(204,121,167,.18);border-color:#CC79A7"></s>Value Z</div>
-     <div><s style="background:rgba(75,85,99,.22);border-color:#4B5563"></s>Gap (Z − X)</div>
     </div>
     <div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#111827;color:#fff;font-size:9px;text-align:center;line-height:13px;margin-right:5px">F</span>Facility (weighted k-means)</div>
     <div id="lnote" style="font-size:10.5px;max-width:225px;line-height:1.35;margin-top:2px"></div>
@@ -61,10 +56,7 @@ dialog{border:1px solid #c5ccd5;padding:18px;width:380px;max-width:94vw}dialog::
 <aside>
  <h1>Factory site selection<small>Client base across Europe</small></h1>
  <label>Layers (toggle any combo)</label>
- <div id="modes">
-  <div class="seg"><button data-m="x">X</button><button data-m="y">Y</button><button data-m="z" id="zb" title="Add positive Z values to enable">Z</button></div>
-  <div class="seg" style="margin-top:4px"><button data-m="gxy">Y − X</button><button data-m="gyz" id="gyzb" title="Add rows with Z > Y to enable">Z − Y</button><button data-m="gzx" id="gzxb" title="Add rows with Z > X to enable">Z − X</button></div>
- </div>
+ <div class="seg" id="modes"><button data-m="x">X</button><button data-m="y">Y</button><button data-m="z" id="zb" title="Add positive Z values to enable">Z</button></div>
  <label>Bubble scale</label><input id="sc" type="range" min=".3" max="3" step=".1" value="1">
  <div class="seg" id="sms" style="margin-top:6px"><button data-v="sqrt">Area (√)</button><button data-v="pow">Damped (^0.35)</button><button data-v="log">Log</button></div>
  <label class="c"><input type="checkbox" id="ln">Show company names</label><label class="c"><input type="checkbox" id="lv">Show values</label>
@@ -73,10 +65,7 @@ dialog{border:1px solid #c5ccd5;padding:18px;width:380px;max-width:94vw}dialog::
  <div class="r3"><input id="fc" type="number" min="0" max="100" placeholder="X/Y %"><input id="fcyz" type="number" min="0" max="100" placeholder="Y/Z %"><input id="fcxz" type="number" min="0" max="100" placeholder="X/Z %"></div>
  <label>Facilities (K)</label><div class="seg" id="ks"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
  <label style="margin-top:6px">Facility weight</label>
- <div id="ws">
-  <div class="seg"><button data-v="x">X</button><button data-v="y">Y</button><button data-v="z" id="wzb" title="Add positive Z values to enable">Z</button></div>
-  <div class="seg" style="margin-top:4px"><button data-v="gxy" id="wgxyb" title="Add rows with Y > X to enable">Y − X</button><button data-v="gyz" id="wgyzb" title="Add rows with Z > Y to enable">Z − Y</button><button data-v="gzx" id="wgzxb" title="Add rows with Z > X to enable">Z − X</button></div>
- </div>
+ <div class="seg" id="ws"><button data-v="x">X</button><button data-v="y">Y</button><button data-v="z" id="wzb" title="Add positive Z values to enable">Z</button></div>
  <label class="c"><input type="checkbox" id="al">Show assignment lines</label>
  <label>Currency / unit label</label><input id="un" value="PLN">
  <label>Default country (geocoding)</label><select id="dc" class="cs"></select>
@@ -111,14 +100,15 @@ const mk=o=>{const r={id:'r'+(++uid)+Date.now().toString(36),name:String(o.name?
 const SAMPLE=[];
 const sample=()=>SAMPLE.map(([name,loc,x,y,z,cc])=>mk({name,loc,x:x*1e6,y:y*1e6,z:z!=null?z*1e6:null,cc:cc||'PL'}));
 let rows=LS('fs_rows')||sample();rows.forEach(r=>{r.id=r.id||'r'+(++uid);r.loc=r.loc||'';if(r.z===undefined)r.z=null});
-const LSEQ=['x','y','z','gxy','gyz','gzx'],SL={x:'X',y:'Y',z:'Z',gxy:'Y−X',gyz:'Z−Y',gzx:'Z−X'};
-const getVal=(r,m)=>m=='x'?r.x:m=='y'?r.y:m=='z'?r.z:m=='gxy'?r.y-r.x:m=='gyz'?(r.z!=null?r.z-r.y:null):m=='gzx'?(r.z!=null?r.z-r.x:null):null;
+const LSEQ=['x','y','z'],SL={x:'X',y:'Y',z:'Z'};
+const getVal=(r,m)=>m=='x'?r.x:m=='y'?r.y:m=='z'?r.z:null;
 const hasPos=m=>rows.some(r=>{const v=getVal(r,m);return v!=null&&v>0});
 const st=Object.assign({mode:'both',layers:null,scale:1,q:'',fx:0,fy:0,fz:0,fc:0,fcyz:0,fcxz:0,k:1,w:'x',al:true,sm:'sqrt',dc:'',ln:false,lv:false,unit:'PLN'},LS('fs_st')||{});
-if(!Array.isArray(st.layers))st.layers=st.mode=='both'?['x','y','z']:st.mode=='gap'?['gxy']:LSEQ.includes(st.mode)?[st.mode]:['x','y','z'];
-st.layers=LSEQ.filter(m=>st.layers.map(v=>v=='gap'?'gxy':v).includes(m));
-const actLayers=()=>LSEQ.filter(m=>st.layers.includes(m)&&(m=='x'||m=='y'||m=='gxy'||hasPos(m)));
-const effW=()=>hasPos(st.w)?st.w:(hasPos('y')?'y':hasPos('x')?'x':st.w);
+if(!Array.isArray(st.layers))st.layers=st.mode=='both'?['x','y','z']:LSEQ.includes(st.mode)?[st.mode]:['x','y','z'];
+st.layers=LSEQ.filter(m=>st.layers.includes(m));
+if(!LSEQ.includes(st.w))st.w='x';
+const actLayers=()=>LSEQ.filter(m=>st.layers.includes(m)&&(m!='z'||hasPos('z')));
+const effW=()=>LSEQ.includes(st.w)&&hasPos(st.w)?st.w:(hasPos('y')?'y':'x');
 const save=()=>{LS('fs_rows',rows);LS('fs_st',st)};
 const cap=(a,b)=>a!=null&&b>0?a/b*100:null,pct=(a,b)=>{const v=cap(a,b);return v!=null?v.toFixed(1)+'%':'–'};
 const nf=new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}),f=v=>st.unit+' '+nf.format(v);
@@ -143,9 +133,9 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   attribution:'© OpenStreetMap contributors'
 }).addTo(map);
 const svg=d3.select(map.getContainer()).append('svg').attr('id','ov'),gA=svg.append('g'),gB=svg.append('g'),gL=svg.append('g'),gC=svg.append('g');
-const C={x:'#0072B2',y:'#E69F00',z:'#CC79A7',gxy:'#009E73',gyz:'#56B4E9',gzx:'#4B5563'};
-const FO={x:.85,y:.32,z:.18,gxy:.40,gyz:.36,gzx:.22};
-const LO={z:0,gzx:1,y:2,gyz:3,gxy:4,x:5};
+const C={x:'#0072B2',y:'#E69F00',z:'#CC79A7'};
+const FO={x:.85,y:.32,z:.18};
+const LO={z:0,y:1,x:2};
 let nodes=[],SC={f:()=>0},clamped=false;
 function mkScale(v){if(!v.length)return{f:()=>0};const mx=Math.max(...v),mn=Math.min(...v),T=st.sm=='log'?x=>Math.log1p(x/mn):st.sm=='pow'?x=>Math.pow(x,.35):Math.sqrt,k=st.scale*34/T(mx);return{f:x=>x>0?k*T(x):0}}
 function K(){clamped=false;const al=actLayers(),mv=al.length?rows.flatMap(r=>al.map(m=>getVal(r,m))).filter(x=>x!=null&&x>0):[];SC=mkScale(mv)}
@@ -160,7 +150,7 @@ function layout(){K();
 function fit(){const a=rows.filter(r=>r.lat!=null);if(a.length)map.fitBounds(L.latLngBounds(a.map(r=>[r.lat,r.lon])),{padding:[60,60],maxZoom:8})}
 function tipHTML(e,h){const t=$('#tip'),b=$('#mapwrap').getBoundingClientRect();t.innerHTML=h;t.style.display='block';t.style.left=Math.min(e.clientX-b.left+14,b.width-270)+'px';t.style.top=Math.max(e.clientY-b.top+14,0)+'px'}
 const hide=()=>$('#tip').style.display='none';
-const tip=(e,r)=>{const iss=issues(r);tipHTML(e,`<b>${esc(r.name)}</b><br>${esc(r.loc)}${r.cc?' ('+r.cc+')':''}<hr>X: ${f(r.x)}<br>Y: ${f(r.y)}<br>Z: ${r.z!=null?f(r.z):'–'}<br>Gap (Y − X): ${f(r.y-r.x)}<br>Gap (Z − Y): ${r.z!=null?f(r.z-r.y):'–'}<br>Gap (Z − X): ${r.z!=null?f(r.z-r.x):'–'}<br>X/Y: ${pct(r.x,r.y)} · Y/Z: ${pct(r.y,r.z)} · X/Z: ${pct(r.x,r.z)}${iss.length?'<br>⚠ Check: '+iss.join(', '):''}`)};
+const tip=(e,r)=>{const iss=issues(r);tipHTML(e,`<b>${esc(r.name)}</b><br>${esc(r.loc)}${r.cc?' ('+r.cc+')':''}<hr>X: ${f(r.x)}<br>Y: ${f(r.y)}<br>Z: ${r.z!=null?f(r.z):'–'}<br>X/Y: ${pct(r.x,r.y)} · Y/Z: ${pct(r.y,r.z)} · X/Z: ${pct(r.x,r.z)}${iss.length?'<br>⚠ Check: '+iss.join(', '):''}`)};
 function draw(){
  const P=r=>map.latLngToContainerPoint([r.lat,r.lon]);
  gA.selectAll('line').data(st.al&&fac.length?nodes.filter(d=>asg.has(d.r.id)):[],d=>d.r.id).join('line').attr('stroke','#374151').attr('stroke-width',1).attr('stroke-dasharray','4 3').attr('opacity',.6)
@@ -174,7 +164,7 @@ function draw(){
    .attr('stroke',l=>b?'#b3261e':C[l[1]]).attr('stroke-width',l=>l[1]=='z'?1.8:1.5).attr('stroke-dasharray',b?'4 2':null)})
  .on('mousemove',(e,d)=>tip(e,d.r)).on('mouseleave',hide).on('click',(e,d)=>map.flyTo([d.r.lat,d.r.lon],Math.max(map.getZoom(),9)));
  gL.selectAll('text').data(st.ln||st.lv?nodes:[],d=>d.r.id).join(e=>e.append('text').attr('text-anchor','middle').attr('font-size',11).attr('font-weight',600).attr('font-family','IBM Plex Sans,Segoe UI,sans-serif').attr('fill','#1b2430').attr('stroke','#fff').attr('stroke-width',3.5).attr('stroke-linejoin','round').attr('paint-order','stroke').style('pointer-events','none'))
- .each(function(d){const p=P(d.r),cx=p.x+d.dx,y=p.y+d.dy+d.ro+12,vals=st.lv?vt(d.r):[],lines=[];if(st.ln)lines.push(d.r.name);for(let i=0;i<vals.length;i+=3)lines.push(vals.slice(i,i+3).join(' / '));
+ .each(function(d){const p=P(d.r),cx=p.x+d.dx,y=p.y+d.dy+d.ro+12,vals=st.lv?vt(d.r):[],lines=[];if(st.ln)lines.push(d.r.name);if(vals.length)lines.push(vals.join(' / '));
   d3.select(this).attr('x',cx).attr('y',y).selectAll('tspan').data(lines).join('tspan').attr('x',cx).attr('dy',(s,i)=>i?12:0).text(s=>s)});
  gC.selectAll('g').data(fac,d=>d.i).join(e=>{const g=e.append('g').attr('class','pin');g.append('circle').attr('r',14).attr('fill','#111827').attr('stroke','#fff').attr('stroke-width',2.5);g.append('text').attr('text-anchor','middle').attr('dy',4).attr('font-size',11).attr('font-weight',700).attr('fill','#fff').attr('font-family','IBM Plex Sans,Segoe UI,sans-serif').style('pointer-events','none');return g})
  .attr('transform',d=>{const p=map.latLngToContainerPoint([d.la,d.lo]);return`translate(${p.x},${p.y})`})
@@ -192,32 +182,30 @@ function clus(v){fac=[];asg=new Map();const k=st.k,w=effW(),all=v.filter(r=>r.la
  fac=c.map((p,i)=>{const la=p[1]/111.2,lo=p[0]/(cs*111.3);return{i:i+1,la,lo,near:near(la,lo),n:0,x:0,y:0,z:0,zn:0}});
  all.forEach(r=>{const j=nr(P(r));asg.set(r.id,j);fac[j].n++;fac[j].x+=r.x;fac[j].y+=r.y;if(r.z!=null){fac[j].z+=r.z;fac[j].zn++}})}
 function kpis(v){
- const X=d3.sum(v,r=>r.x),Y=d3.sum(v,r=>r.y),zv=v.filter(r=>r.z!=null),Z=d3.sum(zv,r=>r.z),ZX=d3.sum(zv,r=>r.x),ZY=d3.sum(zv,r=>r.y),hz=zv.length>0,part=hz&&zv.length<v.length?` · ${zv.length}/${v.length} rows`:'';
+ const X=d3.sum(v,r=>r.x),Y=d3.sum(v,r=>r.y),zv=v.filter(r=>r.z!=null),Z=d3.sum(zv,r=>r.z),ZX=d3.sum(zv,r=>r.x),ZY=d3.sum(zv,r=>r.y),hz=zv.length>0;
  const w=effW(),c=(l,b,s='')=>`<div class="k"><span>${l}</span><b>${b}</b><i>${s}</i></div>`;
  $('#kpi').innerHTML=
   c('Total X',f(X),v.length+' clients')+
   c('Total Y',f(Y),'X ÷ Y: '+pct(X,Y))+
-  c('Total Z',hz?f(Z):'–',hz?(zv.length==v.length?'Y ÷ Z: '+pct(ZY,Z):zv.length+'/'+v.length+' with Z'):'no Z data')+
-  c('Gap (Y − X)',f(Y-X),hz?'Z − X: '+f(Z-ZX):'')+
-  c('Gap (Z − Y)',hz?f(Z-ZY):'–',hz?'X ÷ Z: '+pct(ZX,Z)+part:'no Z data')+
+  c('Total Z',hz?f(Z):'–',hz?'Y ÷ Z: '+pct(ZY,Z)+' · X ÷ Z: '+pct(ZX,Z)+(zv.length<v.length?` (${zv.length}/${v.length})`:''):'no Z data')+
   c('Facilities (K = '+st.k+')',fac.length?'F1'+(fac.length>1?'–F'+fac.length:''):'–','weight: '+SL[w]);
  $('#fs').style.display=fac.length?'flex':'none';
  $('#fs').innerHTML=fac.map(d=>`<div class="fc"><b>F${d.i}</b> near ${d.near}<br>${d.la.toFixed(2)}°N, ${d.lo.toFixed(2)}°E<br>${d.n} clients, X ${f(d.x)}, Y ${f(d.y)}${d.zn?', Z '+f(d.z):''}</div>`).join('')}
 // ---- table ----
-const COLS=[['name','Company'],['loc','Location'],['cc','CC'],['x','X'],['y','Y'],['z','Z'],['gxy','Y − X'],['gyz','Z − Y'],['gzx','Z − X'],['cxy','X/Y %'],['cyz','Y/Z %'],['cxz','X/Z %']];
-const sv=(r,k)=>k=='cxy'?cap(r.x,r.y):k=='cyz'?cap(r.y,r.z):k=='cxz'?cap(r.x,r.z):LSEQ.includes(k)?getVal(r,k):r[k];
+const COLS=[['name','Company'],['loc','Location'],['cc','CC'],['x','X'],['y','Y'],['z','Z'],['cxy','X/Y %'],['cyz','Y/Z %'],['cxz','X/Z %']];
+const sv=(r,k)=>k=='cxy'?cap(r.x,r.y):k=='cyz'?cap(r.y,r.z):k=='cxz'?cap(r.x,r.z):r[k];
 let srt={k:rows.some(r=>r.z!=null)?'z':'y',d:-1},view='';
 function setTbl(v){view=v;const d=$('#drawer');d.classList.toggle('open',v=='open');d.classList.toggle('full',v=='full');document.querySelectorAll('#vs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));setTimeout(()=>map.invalidateSize(),250)}
 function table(){const v=vis().sort((a,b)=>{const p=sv(a,srt.k),q=sv(b,srt.k);if(p==null&&q==null)return 0;if(p==null)return 1;if(q==null)return -1;return(typeof p=='string'?p.localeCompare(q,'pl'):p-q)*srt.d});
  $('#tt').textContent=`Client table (${v.length} of ${rows.length})`;
- const cell=(r,k)=>{const val=sv(r,k);if(k=='cxy'||k=='cyz'||k=='cxz')return`<td data-col="${k}">${val!=null?val.toFixed(1):'–'}</td>`;return`<td data-col="${k}" class="${val!=null&&val<0?'neg':''}">${val!=null?nf.format(val):'–'}</td>`};
- $('#tb').innerHTML='<thead><tr>'+COLS.map(([k,l])=>`<th data-k="${k}">${l}${srt.k==k?(srt.d>0?' ▲':' ▼'):''}</th>`).join('')+'<th>Actions</th></tr></thead><tbody>'+v.map(r=>{const iss=issues(r),tl=iss.length?iss.join(', '):(r.lat==null?'No coordinates yet':'');return`<tr data-id="${r.id}" class="${iss.length||r.lat==null?'bad':''}" title="${esc(tl)}"><td><input data-f="name" value="${esc(r.name)}"></td><td><input data-f="loc" value="${esc(r.loc)}"></td><td><input data-f="cc" value="${r.cc||''}" style="width:48px"></td><td><input data-f="x" type="number" step="any" value="${r.x}"></td><td><input data-f="y" type="number" step="any" value="${r.y}"></td><td><input data-f="z" type="number" step="any" value="${r.z??''}"></td>${cell(r,'gxy')}${cell(r,'gyz')}${cell(r,'gzx')}${cell(r,'cxy')}${cell(r,'cyz')}${cell(r,'cxz')}<td><button class="s" data-zoom="1" ${r.lat==null?'disabled':''}>Zoom</button> <button class="s" data-del="1">Delete</button></td></tr>`}).join('')+'</tbody>'}
+ const cell=(r,k)=>{const val=sv(r,k);return`<td data-col="${k}">${val!=null?val.toFixed(1):'–'}</td>`};
+ $('#tb').innerHTML='<thead><tr>'+COLS.map(([k,l])=>`<th data-k="${k}">${l}${srt.k==k?(srt.d>0?' ▲':' ▼'):''}</th>`).join('')+'<th>Actions</th></tr></thead><tbody>'+v.map(r=>{const iss=issues(r),tl=iss.length?iss.join(', '):(r.lat==null?'No coordinates yet':'');return`<tr data-id="${r.id}" class="${iss.length||r.lat==null?'bad':''}" title="${esc(tl)}"><td><input data-f="name" value="${esc(r.name)}"></td><td><input data-f="loc" value="${esc(r.loc)}"></td><td><input data-f="cc" value="${r.cc||''}" style="width:48px"></td><td><input data-f="x" type="number" step="any" value="${r.x}"></td><td><input data-f="y" type="number" step="any" value="${r.y}"></td><td><input data-f="z" type="number" step="any" value="${r.z??''}"></td>${cell(r,'cxy')}${cell(r,'cyz')}${cell(r,'cxz')}<td><button class="s" data-zoom="1" ${r.lat==null?'disabled':''}>Zoom</button> <button class="s" data-del="1">Delete</button></td></tr>`}).join('')+'</tbody>'}
 function edit(i,fin){const tr=i.closest('tr'),r=rows.find(r=>r.id==tr.dataset.id),k=i.dataset.f;if(!r||!k)return;
  if(k=='loc'||k=='cc'){if(!fin)return;if(k=='loc')r.loc=i.value.trim();else{r.cc=ccOf(i.value);i.value=r.cc}r.lat=r.lon=null;r.gf=0;r.ap=0;if(!local(r))geocode()}
  else if(k=='name')r.name=i.value.trim();else r[k]=k=='z'?num(i.value):(num(i.value)??0);
  syncAvail();save();const v=vis();clus(v);kpis(v);layout();warn();
  const iss=issues(r);tr.classList.toggle('bad',iss.length>0||r.lat==null);tr.title=iss.length?iss.join(', '):(r.lat==null?'No coordinates yet':'');
- ['gxy','gyz','gzx','cxy','cyz','cxz'].forEach(col=>{const td=tr.querySelector(`[data-col="${col}"]`);if(!td)return;const val=sv(r,col);td.textContent=col[0]=='c'?(val!=null?val.toFixed(1):'–'):(val!=null?nf.format(val):'–');td.className=col[0]=='g'&&val!=null&&val<0?'neg':''})}
+ ['cxy','cyz','cxz'].forEach(col=>{const td=tr.querySelector(`[data-col="${col}"]`);if(!td)return;const val=sv(r,col);td.textContent=val!=null?val.toFixed(1):'–'})}
 $('#tb').addEventListener('input',e=>edit(e.target,false));$('#tb').addEventListener('change',e=>edit(e.target,true));
 $('#tb').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT')e.target.blur()});
 const goto=r=>{if(r.lat==null)return;if(view=='full')setTbl('open');map.flyTo([r.lat,r.lon],10)};
@@ -232,8 +220,8 @@ $('#ar').onclick=()=>{const r=mk({name:'New client',loc:'',x:0,y:0});rows.push(r
 function warn(){const w=[];rows.forEach(r=>{const iss=issues(r);if(iss.length)w.push(`${r.name}: ${iss.join(', ')}`);if(r.lat==null)w.push(`${r.name}: no coordinates${r.gf?' (not found)':''}`);else if(r.ap)w.push(`${r.name}: placed at city level only`)});
  $('#warn').innerHTML=w.length?`<b>${w.length} data warning${w.length>1?'s':''}</b><br>`+w.slice(0,8).map(esc).join('<br>')+(w.length>8?'<br>…':''):''}
 function syncAvail(){
- const az=hasPos('z'),agxy=hasPos('gxy'),agyz=hasPos('gyz'),agzx=hasPos('gzx');
- [['#zb',az],['#gyzb',agyz],['#gzxb',agzx],['#wzb',az],['#wgxyb',agxy],['#wgyzb',agyz],['#wgzxb',agzx]].forEach(([id,ok])=>{const el=$(id);if(el)el.disabled=!ok});
+ const az=hasPos('z');
+ ['#zb','#wzb'].forEach(id=>{const el=$(id);if(el)el.disabled=!az});
  const al=actLayers();document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',al.includes(b.dataset.m)));
  const ew=effW();document.querySelectorAll('#ws button').forEach(b=>b.classList.toggle('on',b.dataset.v==ew))}
 function refresh(){syncAvail();save();const v=vis();clus(v);kpis(v);layout();if(!document.activeElement?.closest('#tb'))table();warn()}
@@ -270,7 +258,7 @@ $('#pb').onclick=()=>{if($('#pt').value.trim())parseText($('#pt').value)};
 // ---- export / reset ----
 const dl=(u,n)=>{const a=document.createElement('a');a.href=u;a.download=n;a.click()};
 $('#png').onclick=async()=>{try{hide();dl(await htmlToImage.toPng($('#stage'),{pixelRatio:2,cacheBust:true,skipFonts:true,filter:n=>!(n.classList&&n.classList.contains('leaflet-control-container'))}),'factory-site-map.png')}catch(e){alert('PNG export failed: '+e.message)}};
-$('#csv').onclick=()=>dl(URL.createObjectURL(new Blob(['\ufeff'+Papa.unparse(rows.map(r=>({name:r.name,location:r.loc,country:r.cc||'',x:r.x,y:r.y,z:r.z??'',gap_y_x:r.y-r.x,gap_z_y:r.z!=null?r.z-r.y:'',gap_z_x:r.z!=null?r.z-r.x:'',ratio_x_y_pct:cap(r.x,r.y)?.toFixed(1)??'',ratio_y_z_pct:cap(r.y,r.z)?.toFixed(1)??'',ratio_x_z_pct:cap(r.x,r.z)?.toFixed(1)??'',lat:r.lat??'',lon:r.lon??''})))],{type:'text/csv;charset=utf-8'})),'clients-geocoded.csv');
+$('#csv').onclick=()=>dl(URL.createObjectURL(new Blob(['\ufeff'+Papa.unparse(rows.map(r=>({name:r.name,location:r.loc,country:r.cc||'',x:r.x,y:r.y,z:r.z??'',ratio_x_y_pct:cap(r.x,r.y)?.toFixed(1)??'',ratio_y_z_pct:cap(r.y,r.z)?.toFixed(1)??'',ratio_x_z_pct:cap(r.x,r.z)?.toFixed(1)??'',lat:r.lat??'',lon:r.lon??''})))],{type:'text/csv;charset=utf-8'})),'clients-geocoded.csv');
 $('#rs').onclick=()=>{if(confirm('Replace all clients with the sample data?')){rows=sample();refresh()}};
 $('#ca').onclick=()=>{if(confirm('Remove all clients?')){rows=[];refresh()}};
 // ---- init ----
