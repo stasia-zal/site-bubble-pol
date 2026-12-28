@@ -217,14 +217,12 @@ function clus(v){fac=[];asg=new Map();const k=st.k,w=effW(),all=v.filter(r=>r.la
  fac=c.map((p,i)=>{const la=p[1]/111.2,lo=p[0]/(cs*111.3);return{i:i+1,la,lo,near:near(la,lo),n:0,x:0,y:0,z:0,zn:0}});
  all.forEach(r=>{const j=nr(P(r));asg.set(r.id,j);fac[j].n++;fac[j].x+=r.x;fac[j].y+=r.y;if(r.z!=null){fac[j].z+=r.z;fac[j].zn++}})}
 function kpis(v){
- const X=d3.sum(v,r=>r.x),Y=d3.sum(v,r=>r.y),zv=v.filter(r=>r.z!=null),Z=d3.sum(zv,r=>r.z),ZX=d3.sum(zv,r=>r.x),ZY=d3.sum(zv,r=>r.y),hz=zv.length>0;
- const vr=visR(),RV=d3.sum(vr,r=>r.v),hr=rivals.length>0;
+const X=d3.sum(v,r=>r.x),Y=d3.sum(v,r=>r.y),zv=v.filter(r=>r.z!=null),Z=d3.sum(zv,r=>r.z),hz=zv.length>0; const vr=visR(),RV=d3.sum(vr,r=>r.v),hr=rivals.length>0;
  const w=effW(),c=(l,b,s='',cl='')=>`<div class="k ${cl}"><span>${l}</span><b>${b}</b><i>${s}</i></div>`;
  $('#kpi').innerHTML=
   c('Total X',f(X),v.length+' clients')+
   c('Total Y',f(Y),'X ÷ Y: '+pct(X,Y))+
-  c('Total Z',hz?f(Z):'–',hz?'Y ÷ Z: '+pct(ZY,Z)+' · X ÷ Z: '+pct(ZX,Z)+(zv.length<v.length?` (${zv.length}/${v.length})`:''):'no Z data')+
-  c('● Rivals',hr?f(RV):'–',hr?`${vr.length} rival${vr.length==1?'':'s'}${st.showRivals?'':' (hidden)'}`:'none added','rv')+
+  c('Total Z',hz?f(Z):'–',hz?(zv.length<v.length?`${zv.length}/${v.length} clients`:zv.length+' clients'):'no Z data')  c('● Rivals',hr?f(RV):'–',hr?`${vr.length} rival${vr.length==1?'':'s'}${st.showRivals?'':' (hidden)'}`:'none added','rv')+
   c('Facilities (K = '+st.k+')',fac.length?'F1'+(fac.length>1?'–F'+fac.length:''):'–','weight: '+SL[w]);
  $('#fs').style.display=fac.length?'flex':'none';
  $('#fs').innerHTML=fac.map(d=>`<div class="fc"><b>F${d.i}</b> near ${d.near}<br>${d.la.toFixed(2)}°N, ${d.lo.toFixed(2)}°E<br>${d.n} clients, X ${f(d.x)}, Y ${f(d.y)}${d.zn?', Z '+f(d.z):''}</div>`).join('')}
