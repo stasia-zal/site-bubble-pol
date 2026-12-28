@@ -106,13 +106,11 @@ async function geocode(){if(busy)return;busy=true;const todo=rows.filter(r=>r.la
  $('#gp').style.display='none';busy=false}
 // ---- map + bubble overlay ----
 const map=L.map('map',{zoomSnap:.5,minZoom:3}).setView([52.0,19.4],6);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-  maxZoom: 16,
-  attribution: 'Tiles &copy; Esri'
-}).addTo(map);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-  maxZoom: 16,
-  attribution: 'Sources: Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  maxZoom:19,
+  crossOrigin:true,
+  referrerPolicy:'strict-origin-when-cross-origin',
+  attribution:'&copy; OpenStreetMap contributors'
 }).addTo(map);
 const svg=d3.select(map.getContainer()).append('svg').attr('id','ov'),gA=svg.append('g'),gB=svg.append('g'),gL=svg.append('g'),gC=svg.append('g');const C={X:'#0072B2',Y:'#E69F00',G:'#009E73',Z:'#56B4E9'};let nodes=[],cogs=[];let SC={f:()=>0},clamped=false;
 function K(){clamped=false;const m=st.mode,g=r=>m=='gap'?r.y-r.x:m=='z'?(r.z||0):r.y,v=rows.map(g).filter(x=>x>0);
