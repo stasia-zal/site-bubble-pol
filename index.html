@@ -2,30 +2,39 @@
 <html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Factory site selection – Europe</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;font:13px/1.4 'IBM Plex Sans','Segoe UI',system-ui,sans-serif;color:#1b2430;background:#eef1f4}
 #app{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,22%,340px);height:100vh}
 main{display:flex;flex-direction:column;min-width:0;min-height:0}
 #stage{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff}
-#kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .k{padding:8px 11px;border-right:1px solid #d9dee5;border-bottom:1px solid #d9dee5;min-width:0}.k span{display:block;color:#5b6776;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.k b{display:block;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.k i{display:block;font-style:normal;color:#5b6776;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k.rv span{color:#D90429;font-weight:700}.k.rv b{color:#99001A}
 #mapwrap{flex:1;position:relative;min-height:260px}#map{position:absolute;inset:0;background:#e9edf1}
 #ov{position:absolute;inset:0;width:100%;height:100%;z-index:500;pointer-events:none;transition:opacity .25s}
-#ov circle.lr,#ov circle.d,#ov path{pointer-events:auto;cursor:pointer}#ov line{stroke:#5b6776;stroke-width:1}#ov .d{fill:#1b2430}
+#ov circle.lr,#ov circle.d,#ov path{pointer-events:auto;cursor:pointer}#ov line{stroke:#5b6776;stroke-width:1}#ov .d{fill:#1b2430}#ov g.rv .d{fill:#D90429;stroke:#fff;stroke-width:1.2}#ov g.rv line{stroke:#D90429;stroke-width:1.4}
 #legend{position:absolute;left:10px;bottom:22px;z-index:600;background:rgba(255,255,255,.94);border:1px solid #d9dee5;padding:7px 9px;font-size:11px;line-height:1.55}
-#legend .lg{display:flex;gap:12px;margin-bottom:3px}
+#legend .lg{display:flex;flex-wrap:wrap;gap:2px 11px;margin-bottom:3px;max-width:250px}#legend .lg div.off{opacity:.35}#legend .lg div.rv{font-weight:700;color:#99001A}
 #legend s{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;text-decoration:none;border:1.5px solid}
+#legend .lg div.rv s{border-width:2.5px;border-color:#D90429;background:rgba(217,4,41,.45)}
 #tip{position:absolute;z-index:700;display:none;pointer-events:none;background:#1b2430;color:#fff;padding:8px 10px;max-width:260px;font-size:12px}#tip hr{border:0;border-top:1px solid #4a5666;margin:5px 0}
 #drawer{background:#fff;border-top:1px solid #d9dee5;height:36px;overflow:hidden;transition:height .2s}#drawer.open{height:300px}#drawer.full{position:fixed;inset:0;height:auto;z-index:1500}
-#th{display:flex;gap:10px;align-items:center;height:36px;padding:0 14px;background:#f6f8fa}#th b{flex:1}
+#th{display:flex;gap:8px;align-items:center;height:36px;padding:0 14px;background:#f6f8fa}#tabs{display:flex;flex:1;min-width:0}
+#tabs button{border:1px solid #c5ccd5;margin-left:-1px;background:#fff;padding:4px 10px;cursor:pointer;font:600 12px inherit;white-space:nowrap}#tabs button:first-child{margin-left:0}#tabs button.on{background:#1b2430;color:#fff;border-color:#1b2430}#tabs button#tabR.on{background:#D90429;border-color:#99001A;color:#fff}
 #tw{height:calc(100% - 36px);overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:3px 6px;border-bottom:1px solid #e6e9ee;text-align:left;white-space:nowrap}
 th{position:sticky;top:0;background:#f6f8fa;cursor:pointer;z-index:1}tbody tr{cursor:pointer}tbody tr:hover{background:#f3f7fb}tr.bad td{background:#fdf1f0}
 td input{border:1px solid transparent;background:transparent;padding:2px 4px;font:inherit;width:100%}td input:focus{border-color:#0072B2;background:#fff}td input[type=number]{width:88px}
+tr.rvrow td input:focus{border-color:#D90429}
 aside{background:#fff;border-left:1px solid #d9dee5;padding:14px;overflow:auto}aside h1{font-size:16px;margin:0 0 12px}aside h1 small{display:block;color:#5b6776;font-weight:400;font-size:12px}
 aside label{display:block;margin:8px 0 3px;color:#5b6776}aside label.c{display:flex;gap:6px;align-items:center;color:#1b2430;margin:6px 0}
 input,textarea,select{font:inherit;border:1px solid #c5ccd5;padding:5px 7px;width:100%;background:#fff;color:inherit}input[type=checkbox],input[type=range]{width:auto;padding:0}input[type=range]{width:100%}
 .r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}.seg{display:flex}.seg button{flex:1;border:1px solid #c5ccd5;margin-left:-1px;background:#fff;padding:5px 0;cursor:pointer;font:inherit}.seg button:first-child{margin-left:0}.seg button.on{background:#1b2430;color:#fff;border-color:#1b2430}.seg button:disabled{color:#aab2bd;cursor:not-allowed;background:#fafbfc}
+#addType button[data-at="r"].on,#impType button[data-it="r"].on{background:#D90429;border-color:#99001A;color:#fff}
+button.rb{width:100%;margin-top:5px;border:1.5px solid #c5ccd5;background:#fff;color:#5b6776;padding:6px 10px;cursor:pointer;font:700 12px/1.2 inherit;display:flex;align-items:center;justify-content:center;gap:6px}
+button.rb .sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c5ccd5}
+button.rb.on{background:#D90429;border-color:#99001A;color:#fff}button.rb.on .sw{background:#fff}
+button.rb:disabled{color:#aab2bd;cursor:not-allowed;background:#fafbfc;border-color:#d9dee5;font-weight:600}
 button.p{background:#0072B2;color:#fff;border:0;padding:7px 12px;cursor:pointer;font:inherit;margin-top:8px}button.s{background:#fff;border:1px solid #c5ccd5;padding:6px 10px;cursor:pointer;font:inherit}
 details{border-top:1px solid #e6e9ee;margin-top:10px;padding-top:8px}summary{cursor:pointer;font-weight:600}
 #dz{display:block;border:2px dashed #c5ccd5;padding:18px 8px;text-align:center;margin:8px 0 0;cursor:pointer}#dz.over{border-color:#0072B2;background:#eef6fb}
@@ -35,6 +44,7 @@ dialog{border:1px solid #c5ccd5;padding:18px;width:380px;max-width:94vw}dialog::
 #fs{display:none!important;border-bottom:1px solid #d9dee5;overflow-x:auto;font-size:12px}.fc{padding:6px 14px;border-right:1px solid #d9dee5;white-space:nowrap;line-height:1.5}
 #vs{display:flex}#vs button{border:1px solid #c5ccd5;margin-left:-1px;background:#fff;padding:4px 10px;cursor:pointer;font:inherit}#vs button:first-child{margin-left:0}#vs button.on{background:#1b2430;color:#fff;border-color:#1b2430}
 #ov g.pin{pointer-events:auto;cursor:pointer}
+@media(max-width:1100px){#kpi{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){#app{display:block;height:auto}#mapwrap{height:60vh}#kpi{grid-template-columns:repeat(2,minmax(0,1fr))}aside{border-left:0}}
 </style></head><body>
 <div id="app">
@@ -43,39 +53,51 @@ dialog{border:1px solid #c5ccd5;padding:18px;width:380px;max-width:94vw}dialog::
   <div id="mapwrap"><div id="map"></div>
    <div id="legend">
     <div class="lg">
-     <div><s style="background:rgba(0,114,178,.85);border-color:#0072B2"></s>Value X</div>
-     <div><s style="background:rgba(230,159,0,.32);border-color:#E69F00"></s>Value Y</div>
-     <div><s style="background:rgba(204,121,167,.18);border-color:#CC79A7"></s>Value Z</div>
+     <div id="lgX"><s style="background:rgba(0,114,178,.85);border-color:#0072B2"></s>Value X</div>
+     <div id="lgY"><s style="background:rgba(230,159,0,.32);border-color:#E69F00"></s>Value Y</div>
+     <div id="lgZ"><s style="background:rgba(204,121,167,.18);border-color:#CC79A7"></s>Value Z</div>
+     <div id="lgR" class="rv"><s></s>Rival</div>
     </div>
     <div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#111827;color:#fff;font-size:9px;text-align:center;line-height:13px;margin-right:5px">F</span>Facility (weighted k-means)</div>
-    <div id="lnote" style="font-size:10.5px;max-width:225px;line-height:1.35;margin-top:2px"></div>
+    <div id="lnote" style="font-size:10.5px;max-width:240px;line-height:1.35;margin-top:2px"></div>
    </div>
    <div id="tip"></div></div></div>
- <section id="drawer"><div id="th"><b id="tt"></b><button class="s" id="ar">+ Add row</button><span id="vs"><button data-v="">Collapse</button><button data-v="open">Split</button><button data-v="full">Full</button></span></div><div id="tw"><table id="tb"></table></div></section>
+ <section id="drawer"><div id="th"><span id="tabs"><button data-t="c" id="tabC" class="on">Clients (0)</button><button data-t="r" id="tabR">Rivals (0)</button></span><button class="s" id="ar">+ Add row</button><span id="vs"><button data-v="">Collapse</button><button data-v="open">Split</button><button data-v="full">Full</button></span></div><div id="tw"><table id="tb"></table></div></section>
 </main>
 <aside>
  <h1>Factory site selection<small>Client base across Europe</small></h1>
  <label>Layers (toggle any combo)</label>
  <div class="seg" id="modes"><button data-m="x">X</button><button data-m="y">Y</button><button data-m="z" id="zb" title="Add positive Z values to enable">Z</button></div>
+ <button id="rb" type="button" class="rb" disabled title="Add rival companies to enable"><span class="sw"></span><span id="rbl">Rivals (0)</span></button>
  <label>Bubble scale</label><input id="sc" type="range" min=".3" max="3" step=".1" value="1">
  <div class="seg" id="sms" style="margin-top:6px"><button data-v="sqrt">Area (√)</button><button data-v="pow">Damped (^0.35)</button><button data-v="log">Log</button></div>
  <label class="c"><input type="checkbox" id="ln">Show company names</label><label class="c"><input type="checkbox" id="lv">Show values</label>
- <label>Filter</label><input id="q" placeholder="Company or city">
+ <label>Filter <span style="font-size:11px">(search also filters rivals)</span></label><input id="q" placeholder="Company or city">
  <div class="r3"><input id="fx" type="number" min="0" placeholder="Min X"><input id="fy" type="number" min="0" placeholder="Min Y"><input id="fz" type="number" min="0" placeholder="Min Z"></div>
  <div class="r3"><input id="fc" type="number" min="0" max="100" placeholder="X/Y %"><input id="fcyz" type="number" min="0" max="100" placeholder="Y/Z %"><input id="fcxz" type="number" min="0" max="100" placeholder="X/Z %"></div>
- <label>Facilities (K)</label><div class="seg" id="ks"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+ <label>Facilities (K) <span style="font-size:11px">(clients only)</span></label><div class="seg" id="ks"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
  <label style="margin-top:6px">Facility weight</label>
  <div class="seg" id="ws"><button data-v="x">X</button><button data-v="y">Y</button><button data-v="z" id="wzb" title="Add positive Z values to enable">Z</button></div>
  <label class="c"><input type="checkbox" id="al">Show assignment lines</label>
  <label>Currency / unit label</label><input id="un" value="PLN">
  <label>Default country (geocoding)</label><select id="dc" class="cs"></select>
- <details open><summary>Add a client</summary><form id="af"><label>Company</label><input name="name" required><label>Location / address / city</label><input name="loc" required><label>Country</label><select name="cc" class="cs"></select><div class="r3"><div><label>X</label><input name="x" type="number" step="any" min="0" required></div><div><label>Y</label><input name="y" type="number" step="any" min="0" required></div><div><label>Z</label><input name="z" type="number" step="any" min="0" placeholder="opt."></div></div><button class="p">Add client</button></form></details>
+ <details open><summary>Add a company</summary>
+  <div class="seg" id="addType" style="margin-top:6px"><button type="button" data-at="c" class="on">Client (X/Y/Z)</button><button type="button" data-at="r">Rival (1 value)</button></div>
+  <form id="af">
+   <label>Company</label><input name="name" required>
+   <label>Location / address / city</label><input name="loc" required>
+   <label>Country</label><select name="cc" class="cs"></select>
+   <div id="afC" class="r3"><div><label>X</label><input name="x" type="number" step="any" min="0" required></div><div><label>Y</label><input name="y" type="number" step="any" min="0" required></div><div><label>Z</label><input name="z" type="number" step="any" min="0" placeholder="opt."></div></div>
+   <div id="afR" style="display:none"><label>Value</label><input name="v" type="number" step="any" min="0" placeholder="e.g. 25000000"></div>
+   <button class="p" id="afBtn">Add client</button>
+  </form>
+ </details>
  <details><summary>Upload CSV / Excel</summary><label id="dz" for="fi">Drop a .csv or .xlsx here, or click to choose</label><input type="file" id="fi" accept=".csv,.xlsx,.xls,.txt" hidden></details>
  <details><summary>Paste table</summary><label>Include a header row; tab, comma or semicolon separated</label><textarea id="pt" rows="5" placeholder="Company	City	X	Y	Z"></textarea><button class="p" id="pb">Map columns</button></details>
  <div id="gp"><span id="gt"></span><div><b id="gb"></b></div></div><div id="warn"></div>
  <div class="btns"><button class="s" id="ft">Fit to data</button><button class="s" id="png">Export PNG</button><button class="s" id="csv">Export CSV</button><button class="s" id="rs">Reset to sample data</button><button class="s" id="ca">Clear all</button></div>
 </aside></div>
-<dialog id="dlg"><b>Map your columns</b><div id="mf"></div><label class="c"><input type="checkbox" id="rep">Replace existing clients</label><div class="btns"><button class="p" id="imp">Import</button><button class="s" onclick="dlg.close()">Cancel</button></div></dialog>
+<dialog id="dlg"><b>Import & map your columns</b><div class="seg" id="impType" style="margin:8px 0 6px"><button type="button" data-it="c" class="on">Clients (X/Y/Z)</button><button type="button" data-it="r">Rivals (1 value)</button></div><div id="mf"></div><label class="c"><input type="checkbox" id="rep">Replace existing <span id="repLbl">clients</span></label><div class="btns"><button class="p" id="imp">Import</button><button class="s" onclick="dlg.close()">Cancel</button></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -97,28 +119,32 @@ const ccOf=v=>CN[norm(String(v??''))]||'',EUC=EU.join(','),gk=r=>norm(r.loc)+'|'
 let geo=LS('fs_geo')||{},uid=0;
 function local(r){if(r.lat!=null&&r.lon!=null)return true;const m=r.loc.match(/(-?\d+[.,]\d+)\s*[;,]\s*(-?\d+[.,]\d+)/);if(m){r.lat=num(m[1]);r.lon=num(m[2]);return true}const k0=CITIES[norm(r.loc)],c=geo[gk(r)]||(k0&&(!r.cc||k0.cc==r.cc)?k0:null);if(c){r.lat=c.la;r.lon=c.lo;return true}return false}
 const mk=o=>{const r={id:'r'+(++uid)+Date.now().toString(36),name:String(o.name??'').trim()||'(unnamed)',loc:String(o.loc??'').trim(),x:num(o.x)??0,y:num(o.y)??0,z:num(o.z),lat:num(o.lat),lon:num(o.lon),cc:ccOf(o.cc)||DC};local(r);return r};
+const mkR=o=>{const r={id:'rv'+(++uid)+Date.now().toString(36),name:String(o.name??'').trim()||'(unnamed rival)',loc:String(o.loc??'').trim(),v:num(o.v)??0,lat:num(o.lat),lon:num(o.lon),cc:ccOf(o.cc)||DC};local(r);return r};
 const SAMPLE=[];
 const sample=()=>SAMPLE.map(([name,loc,x,y,z,cc])=>mk({name,loc,x:x*1e6,y:y*1e6,z:z!=null?z*1e6:null,cc:cc||'PL'}));
 let rows=LS('fs_rows')||sample();rows.forEach(r=>{r.id=r.id||'r'+(++uid);r.loc=r.loc||'';if(r.z===undefined)r.z=null});
+let rivals=LS('fs_rivals')||[];rivals.forEach(r=>{r.id=r.id||'rv'+(++uid);r.loc=r.loc||'';r.v=num(r.v)??0});
 const LSEQ=['x','y','z'],SL={x:'X',y:'Y',z:'Z'};
 const getVal=(r,m)=>m=='x'?r.x:m=='y'?r.y:m=='z'?r.z:null;
 const hasPos=m=>rows.some(r=>{const v=getVal(r,m);return v!=null&&v>0});
-const st=Object.assign({mode:'both',layers:null,scale:1,q:'',fx:0,fy:0,fz:0,fc:0,fcyz:0,fcxz:0,k:1,w:'x',al:true,sm:'sqrt',dc:'',ln:false,lv:false,unit:'PLN'},LS('fs_st')||{});
+const st=Object.assign({mode:'both',layers:null,showRivals:true,scale:1,q:'',fx:0,fy:0,fz:0,fc:0,fcyz:0,fcxz:0,k:1,w:'x',al:true,sm:'sqrt',dc:'',ln:false,lv:false,unit:'PLN'},LS('fs_st')||{});
 if(!Array.isArray(st.layers))st.layers=st.mode=='both'?['x','y','z']:LSEQ.includes(st.mode)?[st.mode]:['x','y','z'];
 st.layers=LSEQ.filter(m=>st.layers.includes(m));
 if(!LSEQ.includes(st.w))st.w='x';
+if(typeof st.showRivals!=='boolean')st.showRivals=true;
 const actLayers=()=>LSEQ.filter(m=>st.layers.includes(m)&&(m!='z'||hasPos('z')));
 const effW=()=>LSEQ.includes(st.w)&&hasPos(st.w)?st.w:(hasPos('y')?'y':'x');
-const save=()=>{LS('fs_rows',rows);LS('fs_st',st)};
+const save=()=>{LS('fs_rows',rows);LS('fs_rivals',rivals);LS('fs_st',st)};
 const cap=(a,b)=>a!=null&&b>0?a/b*100:null,pct=(a,b)=>{const v=cap(a,b);return v!=null?v.toFixed(1)+'%':'–'};
 const nf=new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}),f=v=>st.unit+' '+nf.format(v);
 const issues=r=>{const a=[];if(r.x<0)a.push('X < 0');if(r.y<0)a.push('Y < 0');if(r.z!=null&&r.z<0)a.push('Z < 0');if(r.y<r.x)a.push('Y < X');if(r.z!=null&&r.z<r.y)a.push('Z < Y');if(r.z!=null&&r.z<r.x)a.push('Z < X');return a};
 const bad=r=>issues(r).length>0;
 function vis(){const q=norm(st.q);return rows.filter(r=>(!q||norm(r.name+' '+r.loc).includes(q))&&r.x>=st.fx&&r.y>=st.fy&&(!(st.fz>0)||(r.z!=null&&r.z>=st.fz))&&(!(st.fc>0)||cap(r.x,r.y)>=st.fc)&&(!(st.fcyz>0)||(r.z>0&&r.y/r.z*100>=st.fcyz))&&(!(st.fcxz>0)||(r.z>0&&r.x/r.z*100>=st.fcxz)))}
+function visR(){const q=norm(st.q);return rivals.filter(r=>!q||norm(r.name+' '+r.loc).includes(q))}
 // ---- Nominatim fallback, 1 req/s, cached ----
 let busy=false,geoAgain=false;
 async function geocode(){if(busy){geoAgain=true;return}busy=true;
- do{geoAgain=false;const todo=rows.filter(r=>r.lat==null&&!r.gf&&r.loc);let i=0;
+ do{geoAgain=false;const todo=[...rows,...rivals].filter(r=>r.lat==null&&!r.gf&&r.loc);let i=0;
   for(const r of todo){$('#gp').style.display='block';$('#gt').textContent=`Geocoding ${++i} of ${todo.length}: ${r.loc}`;$('#gb').style.width=(i-1)/todo.length*100+'%';
    try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes='+(r.cc||EUC).toLowerCase()+'&q='+encodeURIComponent(r.loc))).json();if(j[0]){geo[gk(r)]={la:+j[0].lat,lo:+j[0].lon};r.lat=+j[0].lat;r.lon=+j[0].lon}else r.gf=1}catch(e){r.gf=1}
    if(r.lat==null)for(const s of r.loc.split(',')){const c=CITIES[norm(s.replace(/\b\d{2}-\d{3}\b|\b\d{4,5}\b/g,''))];if(c&&(!r.cc||c.cc==r.cc)){r.lat=c.la;r.lon=c.lo;r.ap=1;break}}
@@ -133,44 +159,53 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   attribution:'© OpenStreetMap contributors'
 }).addTo(map);
 const svg=d3.select(map.getContainer()).append('svg').attr('id','ov'),gA=svg.append('g'),gB=svg.append('g'),gL=svg.append('g'),gC=svg.append('g');
-const C={x:'#0072B2',y:'#E69F00',z:'#CC79A7'};
-const FO={x:.85,y:.32,z:.18};
-const LO={z:0,y:1,x:2};
+const C={x:'#0072B2',y:'#E69F00',z:'#CC79A7',rv:'#D90429'};
+const FO={x:.85,y:.32,z:.18,rv:.45};
+const LO={z:0,y:1,x:2,rv:3};
 let nodes=[],SC={f:()=>0},clamped=false;
 function mkScale(v){if(!v.length)return{f:()=>0};const mx=Math.max(...v),mn=Math.min(...v),T=st.sm=='log'?x=>Math.log1p(x/mn):st.sm=='pow'?x=>Math.pow(x,.35):Math.sqrt,k=st.scale*34/T(mx);return{f:x=>x>0?k*T(x):0}}
-function K(){clamped=false;const al=actLayers(),mv=al.length?rows.flatMap(r=>al.map(m=>getVal(r,m))).filter(x=>x!=null&&x>0):[];SC=mkScale(mv)}
+function K(){clamped=false;const al=actLayers(),mv=al.length?rows.flatMap(r=>al.map(m=>getVal(r,m))).filter(x=>x!=null&&x>0):[];if(st.showRivals)rivals.forEach(r=>{if(r.v!=null&&r.v>0)mv.push(r.v)});SC=mkScale(mv)}
 const RMIN=5,RMAX=90,rad=v=>{if(!(v>0))return 0;const r=SC.f(v),c=Math.min(Math.max(r,RMIN),RMAX);if(c!=r)clamped=true;return c};
 function lay(r){return actLayers().map(m=>[rad(getVal(r,m)),m]).filter(d=>d[0]>0).sort((a,b)=>(b[0]-a[0])||(LO[a[1]]-LO[b[1]]))}
-function note(){const al=actLayers(),t={sqrt:'Scale: area ∝ value',pow:'Scale: damped (value^0.35), not proportional',log:'Scale: logarithmic, not proportional'}[st.sm],ex=[];if(!al.length)ex.push('no layers active (dots only)');else if(al.length>1)ex.push('shared scale across active layers');if(clamped)ex.push('radii clamped to 5–90 px');const e=$('#lnote');e.textContent=t+(ex.length?'; '+ex.join('; '):'');e.style.color=st.sm!='sqrt'||clamped||!al.length?'#9a5b00':'#5b6776'}
-const vt=r=>{const al=actLayers(),p=al.length>1;return al.map(m=>{const v=getVal(r,m);return v!=null?(p?SL[m]+' ':'')+nf.format(v):null}).filter(Boolean)};
+function rvLay(r){const v=rad(r.v);return v>0?[[v,'rv']]:[]}
+function note(){const al=actLayers(),rvOn=st.showRivals&&rivals.length>0,totL=al.length+(rvOn?1:0),t={sqrt:'Scale: area ∝ value',pow:'Scale: damped (value^0.35), not proportional',log:'Scale: logarithmic, not proportional'}[st.sm],ex=[];if(!totL)ex.push('no layers active (dots only)');else if(totL>1)ex.push('shared scale across active layers');if(clamped)ex.push('radii clamped to 5–90 px');const e=$('#lnote');e.textContent=t+(ex.length?'; '+ex.join('; '):'');e.style.color=st.sm!='sqrt'||clamped||!totL?'#9a5b00':'#5b6776'}
+const vt=r=>{const al=actLayers(),p=al.length>1||(st.showRivals&&rivals.length>0);return al.map(m=>{const v=getVal(r,m);return v!=null?(p?SL[m]+' ':'')+nf.format(v):null}).filter(Boolean)};
 function layout(){K();
- nodes=vis().filter(r=>r.lat!=null).map(r=>{const p=map.latLngToContainerPoint([r.lat,r.lon]),l=lay(r);return{r,l,tx:p.x,ty:p.y,x:p.x,y:p.y,ro:Math.max(l.length?l[0][0]:0,2)}}).sort((a,b)=>b.ro-a.ro);
- d3.forceSimulation(nodes).force('x',d3.forceX(d=>d.tx).strength(.06)).force('y',d3.forceY(d=>d.ty).strength(.06)).force('c',d3.forceCollide(d=>d.ro+3).iterations(4)).stop().tick(300);
+ const cn=vis().filter(r=>r.lat!=null).map(r=>{const p=map.latLngToContainerPoint([r.lat,r.lon]),l=lay(r);return{kind:'c',r,l,tx:p.x,ty:p.y,x:p.x,y:p.y,ro:Math.max(l.length?l[0][0]:0,2)}});
+ const rn=st.showRivals?visR().filter(r=>r.lat!=null).map(r=>{const p=map.latLngToContainerPoint([r.lat,r.lon]),l=rvLay(r);return{kind:'rv',r,l,tx:p.x,ty:p.y,x:p.x,y:p.y,ro:Math.max(l.length?l[0][0]:0,4)}}):[];
+ nodes=cn.concat(rn).sort((a,b)=>b.ro-a.ro);
+ d3.forceSimulation(nodes).force('x',d3.forceX(d=>d.tx).strength(.06)).force('y',d3.forceY(d=>d.ty).strength(.06)).force('c',d3.forceCollide(d=>d.ro+(d.kind=='rv'?4:3)).iterations(4)).stop().tick(300);
  nodes.forEach(d=>{if(d.l.length){d.dx=d.x-d.tx;d.dy=d.y-d.ty}else{d.dx=0;d.dy=0}});note();draw()}
-function fit(){const a=rows.filter(r=>r.lat!=null);if(a.length)map.fitBounds(L.latLngBounds(a.map(r=>[r.lat,r.lon])),{padding:[60,60],maxZoom:8})}
+function fit(){const a=[...rows,...(st.showRivals?rivals:[])].filter(r=>r.lat!=null);if(a.length)map.fitBounds(L.latLngBounds(a.map(r=>[r.lat,r.lon])),{padding:[60,60],maxZoom:8})}
 function tipHTML(e,h){const t=$('#tip'),b=$('#mapwrap').getBoundingClientRect();t.innerHTML=h;t.style.display='block';t.style.left=Math.min(e.clientX-b.left+14,b.width-270)+'px';t.style.top=Math.max(e.clientY-b.top+14,0)+'px'}
 const hide=()=>$('#tip').style.display='none';
 const tip=(e,r)=>{const iss=issues(r);tipHTML(e,`<b>${esc(r.name)}</b><br>${esc(r.loc)}${r.cc?' ('+r.cc+')':''}<hr>X: ${f(r.x)}<br>Y: ${f(r.y)}<br>Z: ${r.z!=null?f(r.z):'–'}<br>X/Y: ${pct(r.x,r.y)} · Y/Z: ${pct(r.y,r.z)} · X/Z: ${pct(r.x,r.z)}${iss.length?'<br>⚠ Check: '+iss.join(', '):''}`)};
+const rvTip=(e,r)=>tipHTML(e,`<span style="display:inline-block;background:#D90429;color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:2px;margin-bottom:3px;letter-spacing:.4px">RIVAL</span><br><b>${esc(r.name)}</b><br>${esc(r.loc)}${r.cc?' ('+r.cc+')':''}<hr>Value: <b>${f(r.v)}</b>${r.v<0?'<br>⚠ Check: Value < 0':''}`);
 function draw(){
  const P=r=>map.latLngToContainerPoint([r.lat,r.lon]);
- gA.selectAll('line').data(st.al&&fac.length?nodes.filter(d=>asg.has(d.r.id)):[],d=>d.r.id).join('line').attr('stroke','#374151').attr('stroke-width',1).attr('stroke-dasharray','4 3').attr('opacity',.6)
+ gA.selectAll('line').data(st.al&&fac.length?nodes.filter(d=>d.kind=='c'&&asg.has(d.r.id)):[],d=>d.r.id).join('line').attr('stroke','#374151').attr('stroke-width',1).attr('stroke-dasharray','4 3').attr('opacity',.6)
  .each(function(d){const p=P(d.r),q=fac[asg.get(d.r.id)],c=map.latLngToContainerPoint([q.la,q.lo]);d3.select(this).attr('x1',p.x+d.dx).attr('y1',p.y+d.dy).attr('x2',c.x).attr('y2',c.y)});
- gB.selectAll('g.b').data(nodes,d=>d.r.id).join(e=>{const g=e.append('g').attr('class','b');g.append('line');g.append('circle').attr('class','d');return g}).order()
- .each(function(d){const p=P(d.r),cx=p.x+d.dx,cy=p.y+d.dy,s=d3.select(this),n=Math.hypot(d.dx,d.dy)>4,b=bad(d.r);
+ gB.selectAll('g.b').data(nodes,d=>d.r.id).join(e=>{const g=e.append('g').attr('class','b');g.append('line');g.append('circle').attr('class','d');g.append('circle').attr('class','halo').style('pointer-events','none');return g}).order()
+ .each(function(d){const p=P(d.r),cx=p.x+d.dx,cy=p.y+d.dy,s=d3.select(this),isR=d.kind=='rv',n=Math.hypot(d.dx,d.dy)>4,b=isR?d.r.v<0:bad(d.r);
+  s.classed('rv',isR);
   s.select('line').attr('x1',p.x).attr('y1',p.y).attr('x2',cx).attr('y2',cy).style('display',n&&d.l.length?null:'none');
-  s.select('.d').attr('cx',p.x).attr('cy',p.y).attr('r',n||!d.l.length?2.5:0);
+  s.select('.d').attr('cx',p.x).attr('cy',p.y).attr('r',isR?(n||!d.l.length?3.8:0):(n||!d.l.length?2.5:0));
+  s.select('.halo').style('display',isR&&d.l.length?null:'none').attr('cx',cx).attr('cy',cy).attr('r',d.l.length?d.l[0][0]:0).attr('fill','none').attr('stroke','#fff').attr('stroke-width',5.5).attr('stroke-opacity',.92);
   s.selectAll('circle.lr').data(d.l,l=>l[1]).join('circle').attr('class','lr').order()
    .attr('cx',cx).attr('cy',cy).attr('r',l=>l[0]).attr('fill',l=>C[l[1]]).attr('fill-opacity',l=>FO[l[1]])
-   .attr('stroke',l=>b?'#b3261e':C[l[1]]).attr('stroke-width',l=>l[1]=='z'?1.8:1.5).attr('stroke-dasharray',b?'4 2':null)})
- .on('mousemove',(e,d)=>tip(e,d.r)).on('mouseleave',hide).on('click',(e,d)=>map.flyTo([d.r.lat,d.r.lon],Math.max(map.getZoom(),9)));
- gL.selectAll('text').data(st.ln||st.lv?nodes:[],d=>d.r.id).join(e=>e.append('text').attr('text-anchor','middle').attr('font-size',11).attr('font-weight',600).attr('font-family','IBM Plex Sans,Segoe UI,sans-serif').attr('fill','#1b2430').attr('stroke','#fff').attr('stroke-width',3.5).attr('stroke-linejoin','round').attr('paint-order','stroke').style('pointer-events','none'))
- .each(function(d){const p=P(d.r),cx=p.x+d.dx,y=p.y+d.dy+d.ro+12,vals=st.lv?vt(d.r):[],lines=[];if(st.ln)lines.push(d.r.name);if(vals.length)lines.push(vals.join(' / '));
+   .attr('stroke',l=>isR?(b?'#7f1d1d':C.rv):(b?'#b3261e':C[l[1]]))
+   .attr('stroke-width',l=>isR?3:(l[1]=='z'?1.8:1.5))
+   .attr('stroke-dasharray',b?'4 2':null)})
+ .on('mousemove',(e,d)=>d.kind=='rv'?rvTip(e,d.r):tip(e,d.r)).on('mouseleave',hide).on('click',(e,d)=>map.flyTo([d.r.lat,d.r.lon],Math.max(map.getZoom(),9)));
+ gL.selectAll('text').data(st.ln||st.lv?nodes:[],d=>d.r.id).join(e=>e.append('text').attr('text-anchor','middle').attr('font-size',11).attr('font-family','IBM Plex Sans,Segoe UI,sans-serif').attr('stroke','#fff').attr('stroke-width',3.5).attr('stroke-linejoin','round').attr('paint-order','stroke').style('pointer-events','none'))
+ .attr('font-weight',d=>d.kind=='rv'?700:600).attr('fill',d=>d.kind=='rv'?'#99001A':'#1b2430')
+ .each(function(d){const p=P(d.r),cx=p.x+d.dx,y=p.y+d.dy+d.ro+12,vals=st.lv?(d.kind=='rv'?[((actLayers().length>0||st.ln)?'R ':'')+nf.format(d.r.v)]:vt(d.r)):[],lines=[];if(st.ln)lines.push(d.r.name);if(vals.length)lines.push(vals.join(' / '));
   d3.select(this).attr('x',cx).attr('y',y).selectAll('tspan').data(lines).join('tspan').attr('x',cx).attr('dy',(s,i)=>i?12:0).text(s=>s)});
  gC.selectAll('g').data(fac,d=>d.i).join(e=>{const g=e.append('g').attr('class','pin');g.append('circle').attr('r',14).attr('fill','#111827').attr('stroke','#fff').attr('stroke-width',2.5);g.append('text').attr('text-anchor','middle').attr('dy',4).attr('font-size',11).attr('font-weight',700).attr('fill','#fff').attr('font-family','IBM Plex Sans,Segoe UI,sans-serif').style('pointer-events','none');return g})
  .attr('transform',d=>{const p=map.latLngToContainerPoint([d.la,d.lo]);return`translate(${p.x},${p.y})`})
  .on('mousemove',(e,d)=>tipHTML(e,`<b>Facility F${d.i}</b>, near ${d.near}<br>${d.la.toFixed(3)}°N, ${d.lo.toFixed(3)}°E<hr>${d.n} clients<br>X: ${f(d.x)}<br>Y: ${f(d.y)}${d.zn?`<br>Z: ${f(d.z)} (${d.zn}/${d.n})`:''}`)).on('mouseleave',hide).select('text').text(d=>'F'+d.i)}
 map.on('move',draw).on('zoomstart',()=>svg.style('opacity',0)).on('zoomend',()=>{layout();svg.style('opacity',1)}).on('resize',layout);
-// ---- facilities (weighted k-means), KPIs ----
+// ---- facilities (weighted k-means, clients only), KPIs ----
 const near=(la,lo)=>{let b,bd=1e9;for(const c of Object.values(CITIES)){const d=(c.la-la)**2+((c.lo-lo)*Math.cos(la*Math.PI/180))**2;if(d<bd){bd=d;b=c}}return b.n};
 let fac=[],asg=new Map();
 function clus(v){fac=[];asg=new Map();const k=st.k,w=effW(),all=v.filter(r=>r.lat!=null),a=all.filter(r=>{const q=getVal(r,w);return q!=null&&q>0});if(!k||!a.length)return;
@@ -183,24 +218,45 @@ function clus(v){fac=[];asg=new Map();const k=st.k,w=effW(),all=v.filter(r=>r.la
  all.forEach(r=>{const j=nr(P(r));asg.set(r.id,j);fac[j].n++;fac[j].x+=r.x;fac[j].y+=r.y;if(r.z!=null){fac[j].z+=r.z;fac[j].zn++}})}
 function kpis(v){
  const X=d3.sum(v,r=>r.x),Y=d3.sum(v,r=>r.y),zv=v.filter(r=>r.z!=null),Z=d3.sum(zv,r=>r.z),ZX=d3.sum(zv,r=>r.x),ZY=d3.sum(zv,r=>r.y),hz=zv.length>0;
- const w=effW(),c=(l,b,s='')=>`<div class="k"><span>${l}</span><b>${b}</b><i>${s}</i></div>`;
+ const vr=visR(),RV=d3.sum(vr,r=>r.v),hr=rivals.length>0;
+ const w=effW(),c=(l,b,s='',cl='')=>`<div class="k ${cl}"><span>${l}</span><b>${b}</b><i>${s}</i></div>`;
  $('#kpi').innerHTML=
   c('Total X',f(X),v.length+' clients')+
   c('Total Y',f(Y),'X ÷ Y: '+pct(X,Y))+
   c('Total Z',hz?f(Z):'–',hz?'Y ÷ Z: '+pct(ZY,Z)+' · X ÷ Z: '+pct(ZX,Z)+(zv.length<v.length?` (${zv.length}/${v.length})`:''):'no Z data')+
+  c('● Rivals',hr?f(RV):'–',hr?`${vr.length} rival${vr.length==1?'':'s'}${st.showRivals?'':' (hidden)'}`:'none added','rv')+
   c('Facilities (K = '+st.k+')',fac.length?'F1'+(fac.length>1?'–F'+fac.length:''):'–','weight: '+SL[w]);
  $('#fs').style.display=fac.length?'flex':'none';
  $('#fs').innerHTML=fac.map(d=>`<div class="fc"><b>F${d.i}</b> near ${d.near}<br>${d.la.toFixed(2)}°N, ${d.lo.toFixed(2)}°E<br>${d.n} clients, X ${f(d.x)}, Y ${f(d.y)}${d.zn?', Z '+f(d.z):''}</div>`).join('')}
-// ---- table ----
+// ---- table (Clients / Rivals tabs) ----
 const COLS=[['name','Company'],['loc','Location'],['cc','CC'],['x','X'],['y','Y'],['z','Z'],['cxy','X/Y %'],['cyz','Y/Z %'],['cxz','X/Z %']];
+const RCOLS=[['name','Rival company'],['loc','Location'],['cc','CC'],['v','Value']];
 const sv=(r,k)=>k=='cxy'?cap(r.x,r.y):k=='cyz'?cap(r.y,r.z):k=='cxz'?cap(r.x,r.z):r[k];
-let srt={k:rows.some(r=>r.z!=null)?'z':'y',d:-1},view='';
+let srt={k:rows.some(r=>r.z!=null)?'z':'y',d:-1},rsrt={k:'v',d:-1},tab='c',view='';
 function setTbl(v){view=v;const d=$('#drawer');d.classList.toggle('open',v=='open');d.classList.toggle('full',v=='full');document.querySelectorAll('#vs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));setTimeout(()=>map.invalidateSize(),250)}
-function table(){const v=vis().sort((a,b)=>{const p=sv(a,srt.k),q=sv(b,srt.k);if(p==null&&q==null)return 0;if(p==null)return 1;if(q==null)return -1;return(typeof p=='string'?p.localeCompare(q,'pl'):p-q)*srt.d});
- $('#tt').textContent=`Client table (${v.length} of ${rows.length})`;
+function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#ar').textContent=t=='r'?'+ Add rival':'+ Add row';table()}
+function updateTabCounts(vc,vr){
+ $('#tabC').textContent=vc.length==rows.length?`Clients (${rows.length})`:`Clients (${vc.length} of ${rows.length})`;
+ $('#tabR').textContent=vr.length==rivals.length?`Rivals (${rivals.length})`:`Rivals (${vr.length} of ${rivals.length})`}
+function table(){
+ const vc=vis(),vr=visR();updateTabCounts(vc,vr);
+ if(tab=='r'){
+  const list=vr.sort((a,b)=>{const p=a[rsrt.k],q=b[rsrt.k];if(p==null&&q==null)return 0;if(p==null)return 1;if(q==null)return -1;return(typeof p=='string'?p.localeCompare(q,'pl'):p-q)*rsrt.d});
+  $('#tb').innerHTML='<thead><tr>'+RCOLS.map(([k,l])=>`<th data-k="${k}">${l}${rsrt.k==k?(rsrt.d>0?' ▲':' ▼'):''}</th>`).join('')+'<th>Actions</th></tr></thead><tbody>'+list.map(r=>{const tl=r.v<0?'Value < 0':(r.lat==null?'No coordinates yet':'');return`<tr data-id="${r.id}" class="rvrow ${r.v<0||r.lat==null?'bad':''}" title="${esc(tl)}"><td><input data-f="name" value="${esc(r.name)}"></td><td><input data-f="loc" value="${esc(r.loc)}"></td><td><input data-f="cc" value="${r.cc||''}" style="width:48px"></td><td><input data-f="v" type="number" step="any" value="${r.v}"></td><td><button class="s" data-zoom="1" ${r.lat==null?'disabled':''}>Zoom</button> <button class="s" data-del="1">Delete</button></td></tr>`}).join('')+'</tbody>';
+  return}
+ const v=vc.sort((a,b)=>{const p=sv(a,srt.k),q=sv(b,srt.k);if(p==null&&q==null)return 0;if(p==null)return 1;if(q==null)return -1;return(typeof p=='string'?p.localeCompare(q,'pl'):p-q)*srt.d});
  const cell=(r,k)=>{const val=sv(r,k);return`<td data-col="${k}">${val!=null?val.toFixed(1):'–'}</td>`};
  $('#tb').innerHTML='<thead><tr>'+COLS.map(([k,l])=>`<th data-k="${k}">${l}${srt.k==k?(srt.d>0?' ▲':' ▼'):''}</th>`).join('')+'<th>Actions</th></tr></thead><tbody>'+v.map(r=>{const iss=issues(r),tl=iss.length?iss.join(', '):(r.lat==null?'No coordinates yet':'');return`<tr data-id="${r.id}" class="${iss.length||r.lat==null?'bad':''}" title="${esc(tl)}"><td><input data-f="name" value="${esc(r.name)}"></td><td><input data-f="loc" value="${esc(r.loc)}"></td><td><input data-f="cc" value="${r.cc||''}" style="width:48px"></td><td><input data-f="x" type="number" step="any" value="${r.x}"></td><td><input data-f="y" type="number" step="any" value="${r.y}"></td><td><input data-f="z" type="number" step="any" value="${r.z??''}"></td>${cell(r,'cxy')}${cell(r,'cyz')}${cell(r,'cxz')}<td><button class="s" data-zoom="1" ${r.lat==null?'disabled':''}>Zoom</button> <button class="s" data-del="1">Delete</button></td></tr>`}).join('')+'</tbody>'}
-function edit(i,fin){const tr=i.closest('tr'),r=rows.find(r=>r.id==tr.dataset.id),k=i.dataset.f;if(!r||!k)return;
+function edit(i,fin){
+ const tr=i.closest('tr'),k=i.dataset.f;if(!tr||!k)return;
+ if(tab=='r'){
+  const r=rivals.find(x=>x.id==tr.dataset.id);if(!r)return;
+  if(k=='loc'||k=='cc'){if(!fin)return;if(k=='loc')r.loc=i.value.trim();else{r.cc=ccOf(i.value);i.value=r.cc}r.lat=r.lon=null;r.gf=0;r.ap=0;if(!local(r))geocode()}
+  else if(k=='name')r.name=i.value.trim();else r.v=num(i.value)??0;
+  syncAvail();save();kpis(vis());layout();warn();
+  tr.classList.toggle('bad',r.v<0||r.lat==null);tr.title=r.v<0?'Value < 0':(r.lat==null?'No coordinates yet':'');
+  return}
+ const r=rows.find(x=>x.id==tr.dataset.id);if(!r)return;
  if(k=='loc'||k=='cc'){if(!fin)return;if(k=='loc')r.loc=i.value.trim();else{r.cc=ccOf(i.value);i.value=r.cc}r.lat=r.lon=null;r.gf=0;r.ap=0;if(!local(r))geocode()}
  else if(k=='name')r.name=i.value.trim();else r[k]=k=='z'?num(i.value):(num(i.value)??0);
  syncAvail();save();const v=vis();clus(v);kpis(v);layout();warn();
@@ -208,45 +264,95 @@ function edit(i,fin){const tr=i.closest('tr'),r=rows.find(r=>r.id==tr.dataset.id
  ['cxy','cyz','cxz'].forEach(col=>{const td=tr.querySelector(`[data-col="${col}"]`);if(!td)return;const val=sv(r,col);td.textContent=val!=null?val.toFixed(1):'–'})}
 $('#tb').addEventListener('input',e=>edit(e.target,false));$('#tb').addEventListener('change',e=>edit(e.target,true));
 $('#tb').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT')e.target.blur()});
-const goto=r=>{if(r.lat==null)return;if(view=='full')setTbl('open');map.flyTo([r.lat,r.lon],10)};
+const goto=r=>{if(r.lat==null)return;if(view=='full')setTbl('open');if(tab=='r'&&!st.showRivals){st.showRivals=true;syncAvail();save();layout()}map.flyTo([r.lat,r.lon],10)};
 $('#tb').addEventListener('click',e=>{const tr=e.target.closest('tr'),th=e.target.closest('th');
- if(th&&th.dataset.k){srt={k:th.dataset.k,d:srt.k==th.dataset.k?-srt.d:1};return table()}
- if(!tr)return;const r=rows.find(r=>r.id==tr.dataset.id);
+ if(th&&th.dataset.k){const s=tab=='r'?rsrt:srt;s.d=s.k==th.dataset.k?-s.d:1;s.k=th.dataset.k;return table()}
+ if(!tr)return;
+ if(tab=='r'){
+  const r=rivals.find(x=>x.id==tr.dataset.id);if(!r)return;
+  if(e.target.dataset.del){rivals=rivals.filter(x=>x!==r);return refresh()}
+  if(e.target.dataset.zoom||e.target.tagName=='TD')goto(r);
+  return}
+ const r=rows.find(x=>x.id==tr.dataset.id);if(!r)return;
  if(e.target.dataset.del){rows=rows.filter(x=>x!==r);return refresh()}
  if(e.target.dataset.zoom||e.target.tagName=='TD')goto(r)});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 document.querySelectorAll('#vs button').forEach(b=>b.onclick=()=>setTbl(b.dataset.v));
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&view=='full')setTbl('open')});
-$('#ar').onclick=()=>{const r=mk({name:'New client',loc:'',x:0,y:0});rows.push(r);if(!view)setTbl('open');refresh();setTimeout(()=>{const i=$(`tr[data-id="${r.id}"] input`);if(i){i.scrollIntoView({block:'center'});i.select()}},60)};
-function warn(){const w=[];rows.forEach(r=>{const iss=issues(r);if(iss.length)w.push(`${r.name}: ${iss.join(', ')}`);if(r.lat==null)w.push(`${r.name}: no coordinates${r.gf?' (not found)':''}`);else if(r.ap)w.push(`${r.name}: placed at city level only`)});
+$('#ar').onclick=()=>{
+ const r=tab=='r'?mkR({name:'New rival',loc:'',v:0}):mk({name:'New client',loc:'',x:0,y:0});
+ if(tab=='r')rivals.push(r);else rows.push(r);
+ if(!view)setTbl('open');refresh();setTimeout(()=>{const i=$(`tr[data-id="${r.id}"] input`);if(i){i.scrollIntoView({block:'center'});i.select()}},60)};
+function warn(){const w=[];
+ rows.forEach(r=>{const iss=issues(r);if(iss.length)w.push(`${r.name}: ${iss.join(', ')}`);if(r.lat==null)w.push(`${r.name}: no coordinates${r.gf?' (not found)':''}`);else if(r.ap)w.push(`${r.name}: placed at city level only`)});
+ rivals.forEach(r=>{if(r.v<0)w.push(`[Rival] ${r.name}: Value < 0`);if(r.lat==null)w.push(`[Rival] ${r.name}: no coordinates${r.gf?' (not found)':''}`);else if(r.ap)w.push(`[Rival] ${r.name}: placed at city level only`)});
  $('#warn').innerHTML=w.length?`<b>${w.length} data warning${w.length>1?'s':''}</b><br>`+w.slice(0,8).map(esc).join('<br>')+(w.length>8?'<br>…':''):''}
 function syncAvail(){
- const az=hasPos('z');
+ const az=hasPos('z'),hr=rivals.length>0;
  ['#zb','#wzb'].forEach(id=>{const el=$(id);if(el)el.disabled=!az});
  const al=actLayers();document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',al.includes(b.dataset.m)));
- const ew=effW();document.querySelectorAll('#ws button').forEach(b=>b.classList.toggle('on',b.dataset.v==ew))}
-function refresh(){syncAvail();save();const v=vis();clus(v);kpis(v);layout();if(!document.activeElement?.closest('#tb'))table();warn()}
+ const ew=effW();document.querySelectorAll('#ws button').forEach(b=>b.classList.toggle('on',b.dataset.v==ew));
+ const rb=$('#rb');rb.disabled=!hr;rb.classList.toggle('on',hr&&st.showRivals);
+ $('#rbl').textContent=hr?`Rivals (${rivals.length}) · ${st.showRivals?'ON':'OFF'}`:'Rivals (0)';
+ $('#lgX').classList.toggle('off',!al.includes('x'));
+ $('#lgY').classList.toggle('off',!al.includes('y'));
+ $('#lgZ').classList.toggle('off',!al.includes('z'));
+ $('#lgR').classList.toggle('off',!(hr&&st.showRivals))}
+function refresh(){syncAvail();save();const v=vis(),vr=visR();clus(v);kpis(v);layout();if(!document.activeElement?.closest('#tb'))table();else updateTabCounts(v,vr);warn()}
 // ---- controls ----
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{if(b.disabled)return;const m=b.dataset.m;st.layers=st.layers.includes(m)?st.layers.filter(x=>x!=m):LSEQ.filter(x=>x==m||st.layers.includes(x));syncAvail();save();layout()});
+$('#rb').onclick=()=>{if(!rivals.length)return;st.showRivals=!st.showRivals;syncAvail();save();kpis(vis());layout()};
 [['sc','scale'],['q','q'],['fx','fx'],['fy','fy'],['fz','fz'],['fc','fc'],['fcyz','fcyz'],['fcxz','fcxz'],['un','unit']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{st[k]=id=='q'||id=='un'?e.target.value:+e.target.value||0;if(id=='sc'&&!st.scale)st.scale=1;refresh()}));
 const sync=()=>[['#ks','k'],['#sms','sm']].forEach(([q,k])=>document.querySelectorAll(q+' button').forEach(b=>b.classList.toggle('on',b.dataset.v==st[k])));
 $('#ln').onchange=e=>{st.ln=e.target.checked;save();draw()};$('#lv').onchange=e=>{st.lv=e.target.checked;save();draw()};$('#al').onchange=e=>{st.al=e.target.checked;save();draw()};
 document.querySelectorAll('#ks button').forEach(b=>b.onclick=()=>{st.k=+b.dataset.v;sync();refresh()});
 document.querySelectorAll('#ws button').forEach(b=>b.onclick=()=>{if(b.disabled)return;st.w=b.dataset.v;syncAvail();refresh()});
 document.querySelectorAll('#sms button').forEach(b=>b.onclick=()=>{st.sm=b.dataset.v;sync();save();layout()});
-$('#af').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);rows.push(mk(Object.fromEntries(d)));e.target.reset();refresh();geocode()};
-// ---- import: two-pass column mapper ----
-let pend=null;
+let addType='c';
+function setAddType(t){
+ addType=t;const isR=t=='r',af=$('#af');
+ document.querySelectorAll('#addType button').forEach(b=>b.classList.toggle('on',b.dataset.at==t));
+ $('#afC').style.display=isR?'none':'grid';$('#afR').style.display=isR?'block':'none';
+ af.x.required=!isR;af.y.required=!isR;af.v.required=isR;
+ $('#afBtn').textContent=isR?'Add rival':'Add client';
+ $('#afBtn').style.background=isR?'#D90429':'#0072B2'}
+document.querySelectorAll('#addType button').forEach(b=>b.onclick=()=>setAddType(b.dataset.at));
+$('#af').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(addType=='r'){if(!rivals.length)st.showRivals=true;rivals.push(mkR(d))}else rows.push(mk(d));e.target.reset();refresh();geocode()};
+// ---- import: two-pass column mapper (clients or rivals) ----
+let pend=null,impType='c';
 const RX1={lat:/^lat($|[\s(_\-:])/i,lon:/^(lon|lng)($|[\s(_\-:])/i,x:/^x($|[\s(_\-:])/i,y:/^y($|[\s(_\-:])/i,z:/^z($|[\s(_\-:])/i};
-const RX2={lat:/szerok|latitude/i,lon:/d[lł]ugo|longitude/i,cc:/countr|kraj|pa[nń]stw|^cc$/i,name:/name|nazw|firma|company|klient|client|customer/i,loc:/loc|addr|adres|city|miast|miejsc|town|siedzib/i,x:/curr|bie[zż]|sales|sprzeda|obr[oó]t|revenue|base|tier\s*1/i,y:/potent|target|mid|tier\s*2/i,z:/max|ceiling|tam|total\s*market|market|upper|full|tier\s*3|3rd/i};
+const RX2={lat:/szerok|latitude/i,lon:/d[lł]ugo|longitude/i,cc:/countr|kraj|pa[nń]stw|^cc$/i,name:/name|nazw|firma|company|klient|client|customer|rival|konkuren/i,loc:/loc|addr|adres|city|miast|miejsc|town|siedzib/i,x:/curr|bie[zż]|sales|sprzeda|obr[oó]t|revenue|base|tier\s*1/i,y:/potent|target|mid|tier\s*2/i,z:/max|ceiling|tam|total\s*market|market|upper|full|tier\s*3|3rd/i};
+const RX1R={lat:RX1.lat,lon:RX1.lon,v:/^(v|val|value|rival)($|[\s(_\-:])/i};
+const RX2R={lat:RX2.lat,lon:RX2.lon,cc:RX2.cc,name:RX2.name,loc:RX2.loc,v:/rival|value|warto|sales|revenue|sprzeda|obr[oó]t|size|capacity|volume|amount|total/i};
 const EXCL=/gap|diff|ratio|pct|%|capture|share|udzia/i;
 const FIELDS=[['name','Company name'],['loc','Location / address'],['cc','Country (optional)'],['x','X'],['y','Y'],['z','Z (optional)'],['lat','Latitude (optional)'],['lon','Longitude (optional)']];
-function openMap(head,data){if(!data.length){alert('No data rows found.');return}pend={data};const g={},u=new Set;
- ['lat','lon','x','y','z'].forEach(k=>{const h=head.find(h=>!u.has(h)&&RX1[k].test(h.trim()));if(h){g[k]=h;u.add(h)}});
- ['lat','lon','cc','name','loc','x','y','z'].forEach(k=>{if(g[k])return;const h=head.find(h=>!u.has(h)&&!(['x','y','z'].includes(k)&&EXCL.test(h))&&RX2[k].test(h));if(h){g[k]=h;u.add(h)}});
- $('#mf').innerHTML=FIELDS.map(([k,l])=>`<label>${l}</label><select id="m_${k}"><option value="">— none —</option>${head.map(h=>`<option ${g[k]===h?'selected':''}>${esc(h)}</option>`).join('')}</select>`).join('');$('#dlg').showModal()}
-$('#imp').onclick=()=>{const m={};FIELDS.forEach(([k])=>m[k]=$('#m_'+k).value);
- const add=pend.data.map(o=>mk({name:o[m.name],loc:o[m.loc],cc:o[m.cc],x:o[m.x],y:o[m.y],z:o[m.z],lat:o[m.lat],lon:o[m.lon]})).filter(r=>r.name!='(unnamed)'||r.loc);
- rows=$('#rep').checked?add:rows.concat(add);$('#dlg').close();refresh();fit();geocode().then(fit)};
+const RFIELDS=[['name','Rival company'],['loc','Location / address'],['cc','Country (optional)'],['v','Value'],['lat','Latitude (optional)'],['lon','Longitude (optional)']];
+function renderMapFields(){
+ const{head}=pend,isR=impType=='r',flds=isR?RFIELDS:FIELDS,r1=isR?RX1R:RX1,r2=isR?RX2R:RX2,keys1=isR?['lat','lon','v']:['lat','lon','x','y','z'],keys2=isR?['lat','lon','cc','name','loc','v']:['lat','lon','cc','name','loc','x','y','z'],numK=isR?['v']:['x','y','z'];
+ const g={},u=new Set;
+ keys1.forEach(k=>{const h=head.find(h=>!u.has(h)&&r1[k].test(h.trim()));if(h){g[k]=h;u.add(h)}});
+ keys2.forEach(k=>{if(g[k])return;const h=head.find(h=>!u.has(h)&&!(numK.includes(k)&&EXCL.test(h))&&r2[k].test(h));if(h){g[k]=h;u.add(h)}});
+ document.querySelectorAll('#impType button').forEach(b=>b.classList.toggle('on',b.dataset.it==impType));
+ $('#repLbl').textContent=isR?'rivals':'clients';
+ $('#imp').style.background=isR?'#D90429':'#0072B2';
+ $('#mf').innerHTML=flds.map(([k,l])=>`<label>${l}</label><select id="m_${k}"><option value="">— none —</option>${head.map(h=>`<option ${g[k]===h?'selected':''}>${esc(h)}</option>`).join('')}</select>`).join('')}
+document.querySelectorAll('#impType button').forEach(b=>b.onclick=()=>{impType=b.dataset.it;if(pend)renderMapFields()});
+function openMap(head,data){
+ if(!data.length){alert('No data rows found.');return}
+ pend={head,data};
+ const hasXY=head.some(h=>RX1.x.test(h.trim())||RX1.y.test(h.trim())||(!EXCL.test(h)&&(RX2.x.test(h)||RX2.y.test(h))));
+ const looksR=!hasXY&&head.some(h=>/rival|konkuren|value|warto/i.test(h));
+ impType=looksR?'r':'c';renderMapFields();$('#dlg').showModal()}
+$('#imp').onclick=()=>{
+ const isR=impType=='r',flds=isR?RFIELDS:FIELDS,m={};flds.forEach(([k])=>m[k]=$('#m_'+k).value);
+ if(isR){
+  const add=pend.data.map(o=>mkR({name:o[m.name],loc:o[m.loc],cc:o[m.cc],v:o[m.v],lat:o[m.lat],lon:o[m.lon]})).filter(r=>r.name!='(unnamed rival)'||r.loc);
+  if(!rivals.length||$('#rep').checked)st.showRivals=true;
+  rivals=$('#rep').checked?add:rivals.concat(add);setTab('r')
+ }else{
+  const add=pend.data.map(o=>mk({name:o[m.name],loc:o[m.loc],cc:o[m.cc],x:o[m.x],y:o[m.y],z:o[m.z],lat:o[m.lat],lon:o[m.lon]})).filter(r=>r.name!='(unnamed)'||r.loc);
+  rows=$('#rep').checked?add:rows.concat(add);setTab('c')}
+ $('#dlg').close();refresh();fit();geocode().then(fit)};
 function parseText(t){const p=Papa.parse(t.replace(/^\ufeff/,''),{header:true,skipEmptyLines:true});openMap(p.meta.fields||[],p.data)}
 async function readFile(fl){const b=await fl.arrayBuffer();
  if(/\.xlsx?$/i.test(fl.name)){const wb=XLSX.read(b),js=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});return openMap(Object.keys(js[0]||{}),js)}
@@ -258,14 +364,17 @@ $('#pb').onclick=()=>{if($('#pt').value.trim())parseText($('#pt').value)};
 // ---- export / reset ----
 const dl=(u,n)=>{const a=document.createElement('a');a.href=u;a.download=n;a.click()};
 $('#png').onclick=async()=>{try{hide();dl(await htmlToImage.toPng($('#stage'),{pixelRatio:2,cacheBust:true,skipFonts:true,filter:n=>!(n.classList&&n.classList.contains('leaflet-control-container'))}),'factory-site-map.png')}catch(e){alert('PNG export failed: '+e.message)}};
-$('#csv').onclick=()=>dl(URL.createObjectURL(new Blob(['\ufeff'+Papa.unparse(rows.map(r=>({name:r.name,location:r.loc,country:r.cc||'',x:r.x,y:r.y,z:r.z??'',ratio_x_y_pct:cap(r.x,r.y)?.toFixed(1)??'',ratio_y_z_pct:cap(r.y,r.z)?.toFixed(1)??'',ratio_x_z_pct:cap(r.x,r.z)?.toFixed(1)??'',lat:r.lat??'',lon:r.lon??''})))],{type:'text/csv;charset=utf-8'})),'clients-geocoded.csv');
-$('#rs').onclick=()=>{if(confirm('Replace all clients with the sample data?')){rows=sample();refresh()}};
-$('#ca').onclick=()=>{if(confirm('Remove all clients?')){rows=[];refresh()}};
+$('#csv').onclick=()=>{
+ const cRows=rows.map(r=>({type:'client',name:r.name,location:r.loc,country:r.cc||'',x:r.x,y:r.y,z:r.z??'',rival_value:'',ratio_x_y_pct:cap(r.x,r.y)?.toFixed(1)??'',ratio_y_z_pct:cap(r.y,r.z)?.toFixed(1)??'',ratio_x_z_pct:cap(r.x,r.z)?.toFixed(1)??'',lat:r.lat??'',lon:r.lon??''}));
+ const rRows=rivals.map(r=>({type:'rival',name:r.name,location:r.loc,country:r.cc||'',x:'',y:'',z:'',rival_value:r.v,ratio_x_y_pct:'',ratio_y_z_pct:'',ratio_x_z_pct:'',lat:r.lat??'',lon:r.lon??''}));
+ dl(URL.createObjectURL(new Blob(['\ufeff'+Papa.unparse(cRows.concat(rRows))],{type:'text/csv;charset=utf-8'})),'clients-geocoded.csv')};
+$('#rs').onclick=()=>{if(confirm('Replace all clients with the sample data? (Rivals will be kept.)')){rows=sample();refresh()}};
+$('#ca').onclick=()=>{if(confirm('Remove all clients and rivals?')){rows=[];rivals=[];refresh()}};
 // ---- init ----
 document.querySelectorAll('.cs').forEach(e=>e.innerHTML='<option value="">Default / any</option>'+CL.map(([c,n])=>`<option value="${c}">${n}</option>`).join(''));
 $('#dc').value=DC=st.dc||'';$('#dc').onchange=e=>{DC=st.dc=e.target.value;save()};
 $('#ft').onclick=fit;$('#sc').value=st.scale;$('#un').value=st.unit;$('#q').value=st.q||'';
 ['fx','fy','fz','fc','fcyz','fcxz'].forEach(k=>{$('#'+k).value=st[k]>0?st[k]:''});
 $('#ln').checked=st.ln;$('#lv').checked=st.lv;$('#al').checked=st.al;
-sync();setTbl('');syncAvail();refresh();geocode();setTimeout(()=>{map.invalidateSize();fit();layout()},300);
+sync();setTbl('');setAddType('c');syncAvail();refresh();geocode();setTimeout(()=>{map.invalidateSize();fit();layout()},300);
 </script></body></html>
